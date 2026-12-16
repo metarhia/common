@@ -45,7 +45,7 @@
     "fmt": "prettier --write \"**/*.js\" \"**/*.json\" \"**/*.md\" \".*rc\" \"**/*.yml\"",
     "doc": "metadoc",
     "build": "babel common.js -d dist && babel lib -d dist/lib && node tools/esmodules-export-gen.js",
-    "prepublish": "npm run -s build"
+    "prepack": "npm run -s build"
   },
   "engines": {
     "node": ">=12.0.0"

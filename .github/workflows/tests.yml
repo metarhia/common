@@ -20,6 +20,7 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run lint
+      - run: npm run build
   test:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -49,6 +50,5 @@ jobs:
             ${{ runner.os }}-node-
       - if: ${{ runner.os == 'Windows' }}
         run: npm config set script-shell "C:\\Program Files\\git\\bin\\bash.exe"
-      # Babel 8 does not support node.js 18 and 20, so skip the build on install
-      - run: npm ci --ignore-scripts
+      - run: npm ci
       - run: npm run unit
