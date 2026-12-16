@@ -228,7 +228,7 @@ metatests.test('test checkLogin / Default', (test) => {
 });
 
 metatests.test('test checkLogin / IS_EMAIL', (test) => {
-  const emails = ['local-part@domain', 'l@dom'];
+  const emails = ['local-part@domain', 'l@dom', 'a.b+c@mail.example.com'];
   emails.forEach((email) => {
     const passedResult = common.checkLogin(email, ['IS_EMAIL']);
     test.strictSame(passedResult.valid, true);
@@ -241,6 +241,9 @@ metatests.test('test checkLogin / IS_EMAIL', (test) => {
     '@domain',
     `${'l'.repeat(65)}@domain`,
     `local-part@${'d'.repeat(256)}`,
+    // Must not cause exponential backtracking
+    `${'l'.repeat(64)}@`,
+    `l@${'d'.repeat(254)}!`,
   ];
   invalidEmails.forEach((invalidEmail) => {
     const failedResult = common.checkLogin(invalidEmail, ['IS_EMAIL']);
