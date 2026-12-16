@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased][unreleased]
 
+- Update dependencies: eslint 10, babel 8, metatests 0.9, prettier 3.10
+- Migrate to eslint flat config and `prettier.config.js`, fix code style
+- Run lint once in a separate CI job, test on node.js 18, 20, 22, 24, 25, 26
+
 ## [2.2.2][] - 2023-07-17
 
 - Update dependencies and security issues

@@ -27,11 +27,11 @@ const indexDirectory = path.dirname(path.resolve(COMMON_MJS_FILEPATH));
 const indexRel = path.relative(indexDirectory, path.resolve(root));
 const indexRelPath = path.join(indexRel, COMMON_JS_FILENAME);
 
-const exportsString = header(indexRelPath) + generateExports(common) + '\n';
+const exportsString = `${header(indexRelPath)}${generateExports(common)}\n`;
 
 fs.writeFile(COMMON_MJS_FILEPATH, exportsString, (err) => {
   if (err) {
-    console.error('Failed to generate ECMAScript Modules export file.\n' + err);
+    console.error(`Failed to generate ECMAScript Modules export file.\n${err}`);
     process.exit(1);
   }
   console.log('Successfully generated ECMAScript Modules export file.');

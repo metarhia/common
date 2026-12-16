@@ -219,7 +219,7 @@ metatests.test('test checkLogin / MAX_LENGTH', (test) => {
 metatests.test('test checkLogin / Default', (test) => {
   const passedResult = common.checkLogin('login1');
   const failedResultShort = common.checkLogin('short');
-  const failedResultLong = common.checkLogin('too' + 'long'.repeat(30));
+  const failedResultLong = common.checkLogin(`too${'long'.repeat(30)}`);
 
   test.strictSame(passedResult.valid, true);
   test.strictSame(failedResultShort.valid, false);
@@ -239,8 +239,8 @@ metatests.test('test checkLogin / IS_EMAIL', (test) => {
     'local-part@',
     'local-part@do',
     '@domain',
-    'l'.repeat(65) + '@domain',
-    'local-part@' + 'd'.repeat(256),
+    `${'l'.repeat(65)}@domain`,
+    `local-part@${'d'.repeat(256)}`,
   ];
   invalidEmails.forEach((invalidEmail) => {
     const failedResult = common.checkLogin(invalidEmail, ['IS_EMAIL']);

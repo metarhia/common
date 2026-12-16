@@ -725,7 +725,7 @@ metatests.test('Int64.constructor()', (test) => {
     },
     {
       value: -Number.MAX_SAFE_INTEGER,
-      expectedString: '-' + Number.MAX_SAFE_INTEGER.toString(),
+      expectedString: `-${Number.MAX_SAFE_INTEGER.toString()}`,
       message: 'must create Int64 object from a big number',
     },
     {

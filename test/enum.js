@@ -33,7 +33,7 @@ metatests.test('Enum with key/value', (test) => {
   test.strictSame(may.data, 'May');
 
   test.strictSame(+may, 4);
-  test.strictSame(may + '', '4');
+  test.strictSame(`${may}`, '4');
 
   test.end();
 });
@@ -69,7 +69,7 @@ metatests.test('Enum string month keys', (test) => {
   test.strictSame(may.data, undefined);
 
   test.strictSame(+may, 4);
-  test.strictSame(may + '', '4');
+  test.strictSame(`${may}`, '4');
 
   test.end();
 });
@@ -104,7 +104,7 @@ metatests.test('Enum string month typed keys', (test) => {
   test.strictSame(may.data, 'May');
 
   test.strictSame(+may, 4);
-  test.strictSame(may + '', '4');
+  test.strictSame(`${may}`, '4');
 
   test.end();
 });
@@ -130,15 +130,15 @@ metatests.test('Enum hundreds keys', (test) => {
   test.strictSame(h100.data, undefined);
 
   test.strictSame(+h100, 0);
-  test.strictSame(h100 + '', '0');
+  test.strictSame(`${h100}`, '0');
   test.strictSame(h100.value, 100);
 
   test.strictSame(+h200, 1);
-  test.strictSame(h200 + '', '1');
+  test.strictSame(`${h200}`, '1');
   test.strictSame(h200.value, 200);
 
   test.strictSame(+h500, 4);
-  test.strictSame(h500 + '', '4');
+  test.strictSame(`${h500}`, '4');
   test.strictSame(h500.value, 500);
 
   test.end();

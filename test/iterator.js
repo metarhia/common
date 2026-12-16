@@ -105,7 +105,7 @@ metatests.test(
   (test) => {
     const iterator = iter(array);
     test.throws(() => {
-      iterator.reduce(() => {});
+      iterator.reduce((acc) => acc);
       iterator.reduce((acc, current) => acc + current);
     }, new TypeError('Reduce of consumed iterator with no initial value'));
 
