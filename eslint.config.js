@@ -10,7 +10,6 @@ module.exports = [
   {
     rules: {
       'no-invalid-this': 'off',
-      'no-unused-private-class-members': 'off',
       'prefer-object-has-own': 'off',
       quotes: ['error', 'single', { avoidEscape: true }],
     },

@@ -1,7 +1,5 @@
 'use strict';
 
-/*eslint max-len: ["error", { "code": 120 }]*/
-
 const metatests = require('metatests');
 const common = require('..');
 

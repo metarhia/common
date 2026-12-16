@@ -3,6 +3,31 @@
 const metatests = require('metatests');
 const common = require('..');
 
+const checkOperations = (test, { values, operations }) => {
+  const [value, ...args] = values;
+  const numbers = values.map((v) => v.toString(16)).join(', ');
+  Object.keys(operations).forEach((op) => {
+    const expected = operations[op];
+    const a = new common.Int64(value);
+    if (common.Int64[op]) {
+      const result = common.Int64[op](a, ...args);
+      test.strictSame(
+        op === 'cmp' ? result : result.toString(16),
+        expected,
+        `must successfully perform static operation ${op} on ${numbers}`,
+      );
+    }
+    if (a[op]) {
+      a[op](...args);
+      test.strictSame(
+        a.toString(16),
+        expected,
+        `must successfully perform non-static operation ${op} on ${numbers}`,
+      );
+    }
+  });
+};
+
 metatests.test('Int64 binary operators', (test) => {
   [
     {
@@ -288,31 +313,9 @@ metatests.test('Int64 binary operators', (test) => {
         xor: '-1',
       },
     },
-  ].forEach((testcase) => {
-    Object.keys(testcase.operations).forEach((op) => {
-      const a = new common.Int64(testcase.values[0]);
-      const b = new common.Int64(testcase.values[1]);
-      if (common.Int64[op]) {
-        const result = common.Int64[op](a, b);
-        test.strictSame(
-          op === 'cmp' ? result : result.toString(16),
-          testcase.operations[op],
-          `must successfully perform binary static operation ${op}` +
-            ` on numbers ${testcase.values[0].toString(16)} and` +
-            ` ${testcase.values[1].toString(16)}`,
-        );
-      }
-      if (a[op]) {
-        a[op](b);
-        test.strictSame(
-          a.toString(16),
-          testcase.operations[op],
-          `must successfully perform binary non-static operation ${op}` +
-            ` on numbers ${testcase.values[0].toString(16)} and` +
-            ` ${testcase.values[1].toString(16)}`,
-        );
-      }
-    });
+  ].forEach(({ values: [a, b], operations }) => {
+    const values = [a, new common.Int64(b)];
+    checkOperations(test, { values, operations });
   });
 
   test.end();
@@ -518,32 +521,7 @@ metatests.test('Int64 binary operators with numbers', (test) => {
         shiftRightArithmetic: '-3c3c3c3c3c3c3c4',
       },
     },
-  ].forEach((testcase) => {
-    Object.keys(testcase.operations).forEach((op) => {
-      const a = new common.Int64(testcase.values[0]);
-      const b = testcase.values[1];
-      if (common.Int64[op]) {
-        const result = common.Int64[op](a, b);
-        test.strictSame(
-          result.toString(16),
-          testcase.operations[op],
-          `must successfully perform binary static operation ${op}` +
-            ` on numbers ${testcase.values[0].toString(16)} and` +
-            ` ${testcase.values[1]}`,
-        );
-      }
-      if (a[op]) {
-        a[op](b);
-        test.strictSame(
-          a.toString(16),
-          testcase.operations[op],
-          `must successfully perform binary non-static operation ${op}` +
-            ` on numbers ${testcase.values[0].toString(16)} and` +
-            ` ${testcase.values[1]}`,
-        );
-      }
-    });
-  });
+  ].forEach((testcase) => checkOperations(test, testcase));
 
   test.end();
 });
@@ -598,28 +576,8 @@ metatests.test('Int64 unary operators', (test) => {
         dec: 'f0f0f0f0f0f0f0e',
       },
     },
-  ].forEach((testcase) => {
-    Object.keys(testcase.operations).forEach((op) => {
-      const a = new common.Int64(testcase.value);
-      if (common.Int64[op]) {
-        const result = common.Int64[op](a);
-        test.strictSame(
-          result.toString(16),
-          testcase.operations[op],
-          `must successfully perform unary static operation ${op}` +
-            ` on number ${testcase.value.toString(16)}`,
-        );
-      }
-      if (a[op]) {
-        a[op]();
-        test.strictSame(
-          a.toString(16),
-          testcase.operations[op],
-          `must successfully perform unary non-static operation ${op}` +
-            ` on numbers ${testcase.value.toString(16)}`,
-        );
-      }
-    });
+  ].forEach(({ value, operations }) => {
+    checkOperations(test, { values: [value], operations });
   });
 
   test.end();
